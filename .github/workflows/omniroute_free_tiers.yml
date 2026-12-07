@@ -16,6 +16,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      CLIPROXY_API: ${{ secrets.CLIPROXY_API }}
+      CLIPROXY_MANAGEMENT_KEY: ${{ secrets.CLIPROXY_MANAGEMENT_KEY }}
 
     steps:
       - name: Checkout
@@ -64,3 +67,11 @@ jobs:
           git add $paths
           git commit -m "chore: sync OmniRoute free tiers"
           git push
+
+      - name: Apply to CLIProxyAPI
+        if: ${{ env.CLIPROXY_API != '' && env.CLIPROXY_MANAGEMENT_KEY != '' }}
+        run: node omniroute_free_tiers/apply.mjs
+
+      - name: Skip CLIProxyAPI apply
+        if: ${{ env.CLIPROXY_API == '' || env.CLIPROXY_MANAGEMENT_KEY == '' }}
+        run: echo "CLIPROXY_API / CLIPROXY_MANAGEMENT_KEY 未配置，跳过远端写入。" >> "$GITHUB_STEP_SUMMARY"
