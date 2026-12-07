@@ -4,6 +4,4 @@
 
 | 目录 | 用途 |
 | --- | --- |
-| [`napcat_astrbot_gscore`](napcat_astrbot_gscore/) | 用 Docker Compose 部署 Napcat、AstrBot 和 GScore。 |
-| [`astrbot_playwright`](astrbot_playwright/) | 为 AstrBot 镜像加入 Playwright 与 Chromium，并自动跟进上游镜像。 |
-| [`astrbot_plugins`](astrbot_plugins/) | AstrBot 插件源，收录点歌和 BitTorrent 搜索插件。 |
+| [`astrbot`](astrbot/) | AstrBot 相关：Playwright/Chromium 镜像（自动跟进上游）与插件索引。 |
