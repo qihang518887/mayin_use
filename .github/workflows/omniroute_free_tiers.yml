@@ -1,0 +1,66 @@
+name: Sync OmniRoute free tiers
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: omniroute-free-tiers
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Resolve latest OmniRoute release branch
+        run: |
+          set -euo pipefail
+          branch=$(git ls-remote --heads https://github.com/cheaper-inference/OmniRoute 'refs/heads/release/v*' \
+            | sed 's#.*refs/heads/##' | sort -V | tail -1)
+          [ -n "$branch" ] || branch=main
+          echo "OMNIROUTE_BRANCH=$branch" >> "$GITHUB_ENV"
+          echo "Using $branch" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sparse clone OmniRoute
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse \
+            --branch "$OMNIROUTE_BRANCH" \
+            https://github.com/cheaper-inference/OmniRoute "$RUNNER_TEMP/omniroute"
+          git -C "$RUNNER_TEMP/omniroute" sparse-checkout set open-sse/config
+
+      - name: Generate providers
+        env:
+          OMNIROUTE_DIR: ${{ runner.temp }}/omniroute
+          OMNIROUTE_REPO: cheaper-inference/OmniRoute
+        run: |
+          node omniroute_free_tiers/sync.mjs "$OMNIROUTE_DIR"
+          cat omniroute_free_tiers/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit changes
+        run: |
+          set -euo pipefail
+          paths="omniroute_free_tiers/providers.yaml omniroute_free_tiers/snapshot.json"
+          if [ -z "$(git status --porcelain -- $paths)" ]; then
+            echo "No catalog changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $paths
+          git commit -m "chore: sync OmniRoute free tiers"
+          git push
