@@ -2,9 +2,9 @@
   "source": {
     "repo": "cheaper-inference/OmniRoute",
     "branch": "release/v3.8.56",
-    "commit": "581a8c28e5"
+    "commit": "2526ce9"
   },
-  "generatedAt": "2026-12-07T08:18:50.648Z",
+  "generatedAt": "2026-12-07T20:45:16.148Z",
   "providers": {
     "aihorde": {
       "baseUrl": "https://oai.aihorde.net/v1",
@@ -45,6 +45,38 @@
         "card"
       ]
     },
+    "alibaba": {
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "models": [
+        "qwen3.7-plus",
+        "qwen3.8-max"
+      ],
+      "freeTypes": [
+        "one-time-initial"
+      ],
+      "gates": [
+        "card",
+        "new-accounts-only",
+        "phone",
+        "region"
+      ]
+    },
+    "alibaba-cn": {
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "models": [
+        "kimi-k2.7-code",
+        "qwen3.7-plus",
+        "qwen3.8-max"
+      ],
+      "freeTypes": [
+        "one-time-initial"
+      ],
+      "gates": [
+        "kyc",
+        "new-accounts-only",
+        "region"
+      ]
+    },
     "anyapi": {
       "baseUrl": "https://api.anyapi.ai/v1",
       "models": [
@@ -54,16 +86,6 @@
       ],
       "freeTypes": [
         "recurring-uncapped"
-      ],
-      "gates": []
-    },
-    "baichuan": {
-      "baseUrl": "https://api.baichuan-ai.com/v1",
-      "models": [
-        "Baichuan4"
-      ],
-      "freeTypes": [
-        "one-time-initial"
       ],
       "gates": []
     },
@@ -86,6 +108,23 @@
         "recurring-monthly"
       ],
       "gates": []
+    },
+    "bigmodel": {
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "models": [
+        "glm-4-flash-250414",
+        "glm-4.1v-thinking-flash",
+        "glm-4.6v-flash",
+        "glm-4.7-flash",
+        "glm-4v-flash",
+        "glm-z1-flash"
+      ],
+      "freeTypes": [
+        "recurring-uncapped"
+      ],
+      "gates": [
+        "phone"
+      ]
     },
     "bytez": {
       "baseUrl": "https://api.bytez.com/models/v2/openai/v1",
@@ -124,6 +163,18 @@
       ],
       "gates": []
     },
+    "crazyrouter": {
+      "baseUrl": "https://api.crazyrouter.com/v1",
+      "models": [
+        "gpt-4o-mini"
+      ],
+      "freeTypes": [
+        "one-time-initial"
+      ],
+      "gates": [
+        "new-accounts-only"
+      ]
+    },
     "dgrid": {
       "baseUrl": "https://api.dgrid.ai/v1",
       "models": [
@@ -147,6 +198,16 @@
       "gates": [
         "region"
       ]
+    },
+    "dreamprompting": {
+      "baseUrl": "https://dreamprompting.com/api/v1",
+      "models": [
+        "auto"
+      ],
+      "freeTypes": [
+        "recurring-daily"
+      ],
+      "gates": []
     },
     "empiriolabs": {
       "baseUrl": "https://api.empiriolabs.ai/v1",
@@ -198,6 +259,20 @@
       ],
       "gates": [
         "region"
+      ]
+    },
+    "gonkarouter": {
+      "baseUrl": "https://api.gonkarouter.io/v1",
+      "models": [
+        "MiniMaxAI/MiniMax-M2.7",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "zai-org/GLM-5.3-Flash"
+      ],
+      "freeTypes": [
+        "one-time-initial"
+      ],
+      "gates": [
+        "new-accounts-only"
       ]
     },
     "groq": {
@@ -281,6 +356,21 @@
         "recurring-uncapped"
       ],
       "gates": []
+    },
+    "logfare": {
+      "baseUrl": "https://logfare.ai/v1",
+      "models": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "logfare/auto",
+        "stealth/psychotic-killer"
+      ],
+      "freeTypes": [
+        "recurring-daily"
+      ],
+      "gates": [
+        "discord"
+      ]
     },
     "lucidity": {
       "baseUrl": "https://composite.lucidity.sh/v1",
@@ -562,6 +652,16 @@
       ],
       "gates": []
     },
+    "rewind": {
+      "baseUrl": "https://api.rewind.ai/v1",
+      "models": [
+        "qwen/qwen3.5-9b"
+      ],
+      "freeTypes": [
+        "recurring-daily"
+      ],
+      "gates": []
+    },
     "routeway": {
       "baseUrl": "https://api.routeway.ai/v1",
       "models": [
@@ -686,6 +786,21 @@
       ],
       "gates": []
     },
+    "siliconflow-cn": {
+      "baseUrl": "https://api.siliconflow.cn/v1",
+      "models": [
+        "Qwen/Qwen3.5-4B",
+        "Qwen/Qwen3.5-9B"
+      ],
+      "freeTypes": [
+        "one-time-initial",
+        "recurring-uncapped"
+      ],
+      "gates": [
+        "kyc",
+        "new-accounts-only"
+      ]
+    },
     "sparkdesk": {
       "baseUrl": "https://spark-api-open.xf-yun.com/v1",
       "models": [
@@ -805,6 +920,7 @@
     }
   },
   "retiredProviders": [
+    "baichuan",
     "free-ai"
   ]
 }
