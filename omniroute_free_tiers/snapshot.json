@@ -2,9 +2,9 @@
   "source": {
     "repo": "cheaper-inference/OmniRoute",
     "branch": "release/v3.8.56",
-    "commit": "2526ce9"
+    "commit": "9eaaf06"
   },
-  "generatedAt": "2026-12-07T20:45:16.148Z",
+  "generatedAt": "2026-12-09T22:25:13.624Z",
   "providers": {
     "aihorde": {
       "baseUrl": "https://oai.aihorde.net/v1",
@@ -282,6 +282,16 @@
         "openai/gpt-oss-20b",
         "openai/gpt-oss-safeguard-20b",
         "qwen/qwen3.8-27b"
+      ],
+      "freeTypes": [
+        "recurring-daily"
+      ],
+      "gates": []
+    },
+    "hanzo": {
+      "baseUrl": "https://api.hanzo.ai/v1",
+      "models": [
+        "enso-auto"
       ],
       "freeTypes": [
         "recurring-daily"
