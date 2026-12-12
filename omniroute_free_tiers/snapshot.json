@@ -2,9 +2,9 @@
   "source": {
     "repo": "cheaper-inference/OmniRoute",
     "branch": "release/v3.8.56",
-    "commit": "590c5dd"
+    "commit": "68b36be"
   },
-  "generatedAt": "2026-12-12T00:28:49.679Z",
+  "generatedAt": "2026-12-12T23:04:32.572Z",
   "providers": {
     "aihorde": {
       "baseUrl": "https://oai.aihorde.net/v1",
@@ -483,6 +483,16 @@
       ],
       "freeTypes": [
         "recurring-monthly"
+      ],
+      "gates": []
+    },
+    "nabh-cloud": {
+      "baseUrl": "https://api.nabh.cloud/v1",
+      "models": [
+        "gpt-oss-20b"
+      ],
+      "freeTypes": [
+        "recurring-daily"
       ],
       "gates": []
     },
