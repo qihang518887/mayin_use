@@ -2,9 +2,9 @@
   "source": {
     "repo": "cheaper-inference/OmniRoute",
     "branch": "release/v3.8.56",
-    "commit": "68b36be"
+    "commit": "4681558"
   },
-  "generatedAt": "2026-12-12T23:04:32.572Z",
+  "generatedAt": "2026-12-15T03:34:51.017Z",
   "providers": {
     "aihorde": {
       "baseUrl": "https://oai.aihorde.net/v1",
@@ -260,6 +260,20 @@
         "region"
       ]
     },
+    "gonka-broker": {
+      "baseUrl": "https://proxy.gonkabroker.com/v1",
+      "models": [
+        "MiniMaxAI/MiniMax-M2.7",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "zai-org/GLM-5.3-Flash"
+      ],
+      "freeTypes": [
+        "recurring-monthly"
+      ],
+      "gates": [
+        "phone"
+      ]
+    },
     "gonkarouter": {
       "baseUrl": "https://api.gonkarouter.io/v1",
       "models": [
@@ -433,6 +447,22 @@
       "headers": {
         "x-meldport-funding": "promo"
       }
+    },
+    "merkium": {
+      "baseUrl": "https://chat.merkium.nl/api/v1",
+      "models": [
+        "ceres-1.0",
+        "ceres-1.0-pro",
+        "ganymede-1.1",
+        "pluto-1.1-flash",
+        "pluto-1.1-pro",
+        "pluto-1.2-flash",
+        "pluto-1.2-pro"
+      ],
+      "freeTypes": [
+        "recurring-uncapped"
+      ],
+      "gates": []
     },
     "miapi": {
       "baseUrl": "https://api.miapi.uk/v1",
