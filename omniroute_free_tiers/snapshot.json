@@ -2,9 +2,9 @@
   "source": {
     "repo": "cheaper-inference/OmniRoute",
     "branch": "release/v3.8.56",
-    "commit": "4681558"
+    "commit": "42c3163"
   },
-  "generatedAt": "2026-12-15T03:34:51.017Z",
+  "generatedAt": "2026-12-17T14:19:25.569Z",
   "providers": {
     "aihorde": {
       "baseUrl": "https://oai.aihorde.net/v1",
@@ -581,7 +581,13 @@
     "nvidia": {
       "baseUrl": "https://integrate.api.nvidia.com/v1",
       "models": [
-        "nvidia/nemotron-3.5-super-vl-120b-a12b"
+        "moonshotai/kimi-k3.1-pro",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "poolside/laguna-xs-2.1",
+        "stepfun-ai/step-5-preview"
       ],
       "freeTypes": [
         "recurring-uncapped"
