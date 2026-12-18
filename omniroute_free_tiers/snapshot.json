@@ -2,9 +2,9 @@
   "source": {
     "repo": "cheaper-inference/OmniRoute",
     "branch": "release/v3.8.56",
-    "commit": "42c3163"
+    "commit": "d32b3bc"
   },
-  "generatedAt": "2026-12-17T14:19:25.569Z",
+  "generatedAt": "2026-12-18T13:49:40.607Z",
   "providers": {
     "aihorde": {
       "baseUrl": "https://oai.aihorde.net/v1",
@@ -379,21 +379,6 @@
         "recurring-uncapped"
       ],
       "gates": []
-    },
-    "logfare": {
-      "baseUrl": "https://logfare.ai/v1",
-      "models": [
-        "deepseek-v4.1-flash",
-        "deepseek-v4.1-flash-1017",
-        "logfare/auto",
-        "stealth/psychotic-killer"
-      ],
-      "freeTypes": [
-        "recurring-daily"
-      ],
-      "gates": [
-        "discord"
-      ]
     },
     "lucidity": {
       "baseUrl": "https://composite.lucidity.sh/v1",
@@ -963,6 +948,7 @@
   "retiredProviders": [
     "baichuan",
     "free-ai",
+    "logfare",
     "ovhcloud"
   ]
 }
